@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Md Mahmudul Haque — Applied Linguistics & Adult Education | NDSU</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafaf7;
+      --white: #ffffff;
+      --surface: #f3f1ec;
+      --border: #e2ddd6;
+      --text: #1c1c1a;
+      --text-dim: #6b6760;
+      --text-light: #9b9890;
+      --accent: #2d5a3d;
+      --accent-light: #3d7a53;
+      --accent-pale: #edf4ef;
+      --gold: #c9a84c;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+    /* ——— Custom Cursor ——— */
+    *, *::before, *::after { cursor: none !important; }
+    .cursor { position: fixed; width: 10px; height: 10px; background: var(--accent); border-radius: 50%; pointer-events: none; z-index: 99999; transform: translate(-50%,-50%); transition: width .2s, height .2s; mix-blend-mode: multiply; }
+    .cursor-ring { position: fixed; width: 36px; height: 36px; border: 1.5px solid var(--accent); border-radius: 50%; pointer-events: none; z-index: 99998; transform: translate(-50%,-50%); opacity: .45; transition: width .2s, height .2s, opacity .2s; }
+    .cursor.hover { width: 18px; height: 18px; }
+    .cursor-ring.hover { width: 56px; height: 56px; opacity: .18; }
+
+    /* ——— Page Router ——— */
+    .page { display: none; }
+    .page.active { display: block; }
+    @keyframes pageFadeIn { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes pageFadeOut { from { opacity:1; transform:translateY(0); } to { opacity:0; transform:translateY(-10px); } }
+    .page-enter { animation: pageFadeIn .4s cubic-bezier(.23,1,.32,1) forwards; }
+    .page-exit  { animation: pageFadeOut .22s ease forwards; }
+
+    /* ——— Navigation ——— */
+    .nav { position: fixed; top:0; left:0; width:100%; z-index:1000; padding:22px 60px; display:flex; align-items:center; justify-content:space-between; transition:background .4s,box-shadow .4s; }
+    .nav.scrolled { background:rgba(250,250,247,.96); backdrop-filter:blur(20px); box-shadow:0 1px 0 var(--border); }
+    .nav-logo { display:flex; flex-direction:column; text-decoration:none; }
+    .nav-logo-name { font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:700; color:var(--text); line-height:1.2; }
+    .nav-logo-title { font-size:.65rem; color:var(--accent); font-weight:500; letter-spacing:1.5px; text-transform:uppercase; margin-top:2px; }
+    .nav-links { display:flex; gap:32px; align-items:center; }
+    .nav-links a { color:var(--text-dim); text-decoration:none; font-size:.8rem; font-weight:500; letter-spacing:.5px; text-transform:uppercase; transition:color .3s; position:relative; }
+    .nav-links a::after { content:''; position:absolute; bottom:-3px; left:0; width:0; height:1px; background:var(--accent); transition:width .3s ease; }
+    .nav-links a:hover { color:var(--accent); }
+    .nav-links a:hover::after { width:100%; }
+    .nav-links a.active-link { color:var(--accent); }
+    .nav-links a.active-link::after { width:100%; }
+    .nav-cta { background:var(--accent)!important; color:white!important; padding:10px 24px; border-radius:4px; font-weight:600!important; font-size:.76rem!important; letter-spacing:.8px!important; transition:background .3s,transform .3s,box-shadow .3s!important; }
+    .nav-cta::after { display:none!important; }
+    .nav-cta:hover { background:var(--accent-light)!important; transform:translateY(-2px)!important; box-shadow:0 8px 24px rgba(45,90,61,.25)!important; }
+    .menu-toggle { display:none; flex-direction:column; gap:5px; z-index:1001; }
+    .menu-toggle span { width:24px; height:1.5px; background:var(--text); transition:.3s; }
+
+    /* ——— Hero ——— */
+    .hero { min-height:100vh; display:grid; grid-template-columns:1fr 1fr; position:relative; overflow:hidden; }
+    .hero-left { background:var(--white); display:flex; flex-direction:column; justify-content:center; padding:140px 80px 80px; position:relative; z-index:2; }
+    .hero-left::after { content:''; position:absolute; right:-1px; top:0; bottom:0; width:1px; background:var(--border); }
+    .hero-right { background:var(--accent); display:flex; flex-direction:column; justify-content:flex-end; padding:80px 60px; position:relative; overflow:hidden; }
+    .hero-right-pattern { position:absolute; inset:0; opacity:.07; background-image:linear-gradient(rgba(255,255,255,.4) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.4) 1px,transparent 1px); background-size:40px 40px; animation:patternShift 24s linear infinite; }
+    @keyframes patternShift { from { background-position:0 0; } to { background-position:40px 40px; } }
+
+    /* Headshot placeholder */
+    .hero-photo-frame { position:absolute; top:40px; right:40px; width:180px; height:220px; border-radius:10px; overflow:hidden; border:3px solid rgba(255,255,255,.2); box-shadow:0 20px 60px rgba(0,0,0,.3); z-index:3; background:rgba(255,255,255,.08); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
+    .hero-photo-frame img { width:100%; height:100%; object-fit:cover; display:block; }
+    .photo-placeholder-lines { display:flex; flex-direction:column; gap:8px; align-items:center; }
+    .photo-placeholder-lines span { display:block; height:6px; background:rgba(255,255,255,.2); border-radius:3px; }
+    .photo-placeholder-text { font-size:.55rem; color:rgba(255,255,255,.35); text-transform:uppercase; letter-spacing:1px; text-align:center; }
+
+    /* Credential cards */
+    .hero-credential-cards { position:absolute; top:36%; left:50%; transform:translate(-50%,-50%); display:flex; flex-direction:column; gap:12px; width:270px; z-index:2; }
+    .hero-cred-card { background:rgba(255,255,255,.11); border:1px solid rgba(255,255,255,.2); backdrop-filter:blur(10px); border-radius:10px; padding:14px 18px; display:flex; align-items:center; gap:12px; animation:cardFloat 6s ease-in-out infinite; transition:background .3s; }
+    .hero-cred-card:hover { background:rgba(255,255,255,.18); }
+    .hero-cred-card:nth-child(2) { animation-delay:-2s; }
+    .hero-cred-card:nth-child(3) { animation-delay:-4s; }
+    @keyframes cardFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
+    .hero-cred-icon { width:36px; height:36px; background:rgba(255,255,255,.15); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+    .hero-cred-card h5 { font-size:.78rem; font-weight:600; color:white; margin-bottom:2px; }
+    .hero-cred-card p { font-size:.63rem; color:rgba(255,255,255,.6); }
+
+    /* Stats row under credential cards */
+    .hero-right-stats { position:absolute; bottom:230px; left:60px; right:60px; display:flex; z-index:2; border-top:1px solid rgba(255,255,255,.15); border-bottom:1px solid rgba(255,255,255,.15); padding:16px 0; }
+    .hero-right-stat { flex:1; text-align:center; border-right:1px solid rgba(255,255,255,.15); }
+    .hero-right-stat:last-child { border-right:none; }
+    .hero-right-stat strong { display:block; font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:700; color:white; line-height:1; margin-bottom:4px; }
+    .hero-right-stat span { font-size:.6rem; color:rgba(255,255,255,.5); text-transform:uppercase; letter-spacing:1.5px; }
+
+    .hero-right-quote { position:relative; z-index:2; }
+    .hero-quote-mark { font-family:'Playfair Display',serif; font-size:7rem; color:rgba(255,255,255,.12); line-height:.7; margin-bottom:14px; display:block; }
+    .hero-quote-text { font-family:'Playfair Display',serif; font-size:1.2rem; font-style:italic; color:rgba(255,255,255,.88); line-height:1.6; margin-bottom:18px; max-width:360px; }
+    .hero-quote-attr { font-size:.68rem; color:rgba(255,255,255,.45); letter-spacing:1.5px; text-transform:uppercase; }
+
+    .hero-eyebrow { font-size:.7rem; font-weight:600; text-transform:uppercase; letter-spacing:2.5px; color:var(--accent); margin-bottom:18px; display:flex; align-items:center; gap:10px; }
+    .hero-eyebrow::before { content:''; width:32px; height:1px; background:var(--accent); }
+    .hero-name { font-family:'Playfair Display',serif; font-size:clamp(2.2rem,3.5vw,3.5rem); font-weight:700; line-height:1.05; letter-spacing:-1px; margin-bottom:8px; }
+    .hero-credentials { font-family:'Playfair Display',serif; font-size:.92rem; font-style:italic; color:var(--text-dim); margin-bottom:22px; line-height:1.6; }
+    .hero-affiliation { display:flex; align-items:center; gap:10px; padding:11px 16px; background:var(--accent-pale); border:1px solid rgba(45,90,61,.15); border-radius:6px; margin-bottom:24px; width:fit-content; }
+    .hero-affiliation span { font-size:.8rem; color:var(--accent); font-weight:500; }
+    .hero-bio { font-size:.95rem; color:var(--text-dim); line-height:1.78; max-width:440px; margin-bottom:36px; }
+    .hero-stats { display:flex; gap:32px; padding-top:28px; border-top:1px solid var(--border); }
+    .hero-stat-num { font-family:'Playfair Display',serif; font-size:2rem; font-weight:700; color:var(--accent); display:block; line-height:1; }
+    .hero-stat-label { font-size:.68rem; color:var(--text-light); text-transform:uppercase; letter-spacing:1px; margin-top:4px; }
+
+    /* ——— Marquee ——— */
+    .marquee-strip { overflow:hidden; border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:13px 0; background:var(--surface); white-space:nowrap; }
+    .marquee-track { display:inline-flex; gap:40px; animation:marqueeScroll 38s linear infinite; }
+    .marquee-track span { font-size:.7rem; font-weight:500; text-transform:uppercase; letter-spacing:2px; color:var(--text-light); }
+    .marquee-dot { color:var(--accent)!important; font-size:.9rem!important; }
+    .marquee-strip:hover .marquee-track { animation-play-state:paused; }
+    @keyframes marqueeScroll { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+
+    /* ——— Shared Section ——— */
+    .section { padding:100px 80px; max-width:1200px; margin:0 auto; }
+    .section-eyebrow { font-size:.7rem; font-weight:600; text-transform:uppercase; letter-spacing:2.5px; color:var(--accent); margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+    .section-eyebrow::before { content:''; width:24px; height:1px; background:var(--accent); }
+    .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.9rem,3vw,2.7rem); font-weight:700; line-height:1.15; letter-spacing:-.5px; margin-bottom:16px; }
+    .section-desc { font-size:.97rem; color:var(--text-dim); line-height:1.75; max-width:600px; }
+
+    /* ——— Research: 2x3 + 1 full-width ——— */
+    .research-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; margin-top:52px; }
+    .research-card-wrapper { height:340px; perspective:1000px; }
+    .research-card { width:100%; height:100%; position:relative; transform-style:preserve-3d; transition:transform .65s cubic-bezier(.23,1,.32,1); }
+    .research-card-wrapper:hover .research-card { transform:rotateY(180deg); }
+    .card-front,.card-back { position:absolute; inset:0; backface-visibility:hidden; border-radius:12px; border:1px solid var(--border); padding:28px 26px; overflow:hidden; }
+    .card-front { background:var(--white); display:flex; flex-direction:column; justify-content:space-between; }
+    .card-front::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--accent),var(--accent-light)); }
+    .card-journal { font-size:.62rem; font-weight:600; text-transform:uppercase; letter-spacing:1.5px; color:var(--accent); margin-bottom:8px; }
+    .card-title { font-family:'Playfair Display',serif; font-size:.94rem; font-weight:600; line-height:1.45; color:var(--text); margin-bottom:8px; }
+    .card-authors { font-size:.74rem; color:var(--text-dim); font-style:italic; line-height:1.5; }
+    .card-meta { display:flex; gap:14px; align-items:center; margin-top:12px; flex-wrap:wrap; }
+    .card-meta-item { display:flex; align-items:center; gap:5px; font-size:.7rem; color:var(--text-light); }
+    .card-meta-item strong { color:var(--text); font-weight:600; }
+    .card-back { background:var(--accent); transform:rotateY(180deg); display:flex; flex-direction:column; justify-content:space-between; }
+    .card-back-label { font-size:.6rem; font-weight:600; text-transform:uppercase; letter-spacing:2px; color:rgba(255,255,255,.45); margin-bottom:10px; }
+    .card-abstract { font-size:.8rem; color:rgba(255,255,255,.85); line-height:1.7; flex:1; }
+    .card-back-stats { display:flex; gap:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,.15); margin-top:16px; flex-wrap:wrap; }
+    .card-back-stat strong { display:block; font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; color:white; line-height:1; }
+    .card-back-stat span { font-size:.6rem; color:rgba(255,255,255,.45); text-transform:uppercase; letter-spacing:1px; }
+    .card-back-link { display:inline-flex; align-items:center; gap:6px; font-size:.72rem; font-weight:600; color:white; text-decoration:none; padding:7px 14px; border:1px solid rgba(255,255,255,.28); border-radius:4px; margin-top:12px; transition:background .3s; align-self:flex-start; }
+    .card-back-link:hover { background:rgba(255,255,255,.12); }
+
+    /* 7th card full width */
+    .research-card-full { margin-top:22px; height:280px; perspective:1000px; }
+    .research-card-full .research-card { width:100%; height:100%; }
+    .research-card-full .card-front { display:grid; grid-template-columns:1fr 2fr; gap:32px; align-items:center; }
+    .research-card-full .card-back { display:grid; grid-template-columns:2fr 1fr; gap:32px; align-items:center; }
+    .research-card-full .card-back-stats { flex-direction:column; border-top:none; padding-top:0; margin-top:0; border-left:1px solid rgba(255,255,255,.15); padding-left:24px; }
+    .research-card-full:hover .research-card { transform:rotateY(180deg); }
+
+    /* ——— CV Layout ——— */
+    .cv-layout { display:grid; grid-template-columns:1fr 2fr; gap:80px; margin-top:60px; }
+    .cv-section-block { margin-bottom:56px; }
+    .cv-section-label { font-size:.75rem; font-weight:600; text-transform:uppercase; letter-spacing:2px; color:var(--accent); margin-bottom:24px; padding-bottom:14px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px; }
+    .cv-section-label::before { content:''; width:20px; height:1px; background:var(--accent); }
+    .cv-entry { display:grid; grid-template-columns:120px 1fr; gap:20px; margin-bottom:24px; padding-bottom:24px; border-bottom:1px solid var(--border); }
+    .cv-entry:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+    .cv-year { font-size:.72rem; color:var(--text-light); font-weight:500; padding-top:3px; line-height:1.5; }
+    .cv-entry-title { font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:600; color:var(--text); margin-bottom:4px; }
+    .cv-entry-sub { font-size:.8rem; color:var(--accent); font-weight:500; margin-bottom:5px; }
+    .cv-entry-desc { font-size:.82rem; color:var(--text-dim); line-height:1.7; }
+
+    /* Sidebar 2x2 */
+    .cv-sidebar-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .cv-sidebar-card { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:20px 18px; position:relative; overflow:hidden; transition:transform .3s,box-shadow .3s; }
+    .cv-sidebar-card:hover { transform:translateY(-3px); box-shadow:0 12px 40px rgba(0,0,0,.06); }
+    .cv-sidebar-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--accent); }
+    .cv-sidebar-card h4 { font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:var(--accent); margin-bottom:10px; }
+    .cv-sidebar-card p { font-size:.78rem; color:var(--text-dim); line-height:1.65; margin-bottom:3px; }
+    .cv-sidebar-card p strong { color:var(--text); font-weight:600; }
+
+    /* Education & Award row cards */
+    .edu-cards-row { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:40px; }
+    .edu-card { background:var(--white); border:1px solid var(--border); border-radius:10px; padding:20px 18px; position:relative; overflow:hidden; transition:transform .3s,box-shadow .3s; }
+    .edu-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--accent),var(--accent-light)); }
+    .edu-card:hover { transform:translateY(-4px); box-shadow:0 12px 36px rgba(0,0,0,.07); }
+    .edu-card-year { font-size:.66rem; font-weight:600; color:var(--accent); text-transform:uppercase; letter-spacing:1px; margin-bottom:7px; }
+    .edu-card-degree { font-family:'Playfair Display',serif; font-size:.9rem; font-weight:700; color:var(--text); margin-bottom:4px; line-height:1.3; }
+    .edu-card-uni { font-size:.74rem; color:var(--accent); font-weight:500; margin-bottom:6px; }
+    .edu-card-desc { font-size:.72rem; color:var(--text-dim); line-height:1.55; }
+
+    /* Award badge + photo */
+    .award-badge { display:inline-flex; align-items:center; gap:5px; background:linear-gradient(135deg,rgba(201,168,76,.1),rgba(201,168,76,.05)); border:1px solid rgba(201,168,76,.3); padding:3px 9px; border-radius:4px; font-size:.66rem; font-weight:600; color:#8a6f1e; margin-top:8px; }
+    .award-photo { width:100%; height:130px; object-fit:cover; border-radius:8px; border:1px solid var(--border); margin-top:10px; display:block; transition:transform .3s; }
+    .award-photo:hover { transform:scale(1.02); }
+
+    /* Memory flip photos */
+    .cv-memories { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:52px; }
+    .memory-flip-wrapper { height:190px; perspective:900px; }
+    .memory-flip-card { width:100%; height:100%; position:relative; transform-style:preserve-3d; transition:transform .6s cubic-bezier(.23,1,.32,1); }
+    .memory-flip-wrapper:hover .memory-flip-card { transform:rotateY(180deg); }
+    .memory-front,.memory-back { position:absolute; inset:0; backface-visibility:hidden; border-radius:10px; overflow:hidden; }
+    .memory-front { background:var(--surface); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:8px; }
+    .memory-front img { width:100%; height:100%; object-fit:cover; display:block; }
+    .memory-placeholder-icon { font-size:1.8rem; opacity:.25; }
+    .memory-placeholder-label { font-size:.55rem; color:var(--text-light); text-transform:uppercase; letter-spacing:1px; }
+    .memory-back { background:var(--accent); transform:rotateY(180deg); display:flex; flex-direction:column; justify-content:center; padding:14px; gap:5px; }
+    .memory-caption { font-family:'Playfair Display',serif; font-size:.85rem; font-weight:700; color:white; }
+    .memory-date { font-size:.6rem; color:rgba(255,255,255,.5); text-transform:uppercase; letter-spacing:1px; }
+    .memory-desc { font-size:.72rem; color:rgba(255,255,255,.8); line-height:1.55; margin-top:3px; }
+
+    /* ——— Teaching / Conferences ——— */
+    .teaching-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:48px; }
+    .course-card { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:26px 22px; position:relative; overflow:hidden; transition:transform .3s,border-color .3s,box-shadow .3s; }
+    .course-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--accent),var(--accent-light)); transform:scaleX(0); transform-origin:left; transition:transform .4s ease; }
+    .course-card:hover::after { transform:scaleX(1); }
+    .course-card:hover { transform:translateY(-5px); border-color:rgba(45,90,61,.2); box-shadow:0 16px 48px rgba(0,0,0,.07); }
+    .course-level { font-size:.6rem; font-weight:600; text-transform:uppercase; letter-spacing:1.5px; color:var(--accent); margin-bottom:10px; }
+    .course-name { font-family:'Playfair Display',serif; font-size:.96rem; font-weight:600; color:var(--text); margin-bottom:5px; line-height:1.3; }
+    .course-place { font-size:.7rem; color:var(--text-light); margin-bottom:10px; }
+    .course-desc { font-size:.8rem; color:var(--text-dim); line-height:1.6; margin-bottom:12px; }
+    .course-tag { display:inline-block; background:var(--accent-pale); color:var(--accent); font-size:.6rem; font-weight:600; padding:3px 8px; border-radius:3px; text-transform:uppercase; letter-spacing:.8px; }
+
+    /* Wide story flip card */
+    .story-flip-wrapper { height:420px; perspective:1200px; border-radius:16px; overflow:hidden; margin-top:80px; }
+    .story-flip-card { width:100%; height:100%; position:relative; transform-style:preserve-3d; transition:transform .7s cubic-bezier(.23,1,.32,1); }
+    .story-flip-wrapper:hover .story-flip-card { transform:rotateY(180deg); }
+    .story-front,.story-back { position:absolute; inset:0; backface-visibility:hidden; border-radius:16px; overflow:hidden; }
+    .story-front { background:linear-gradient(135deg,var(--accent) 0%,#1a3d28 100%); display:flex; align-items:flex-end; padding:40px; }
+    .story-front-content { position:relative; z-index:2; }
+    .story-front-icon { font-size:4rem; opacity:.2; position:absolute; top:40px; right:40px; }
+    .story-front-label { font-size:.7rem; color:rgba(255,255,255,.5); text-transform:uppercase; letter-spacing:2px; margin-bottom:12px; }
+    .story-front-title { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:700; color:white; line-height:1.2; max-width:500px; }
+    .story-front-hint { font-size:.68rem; color:rgba(255,255,255,.4); text-transform:uppercase; letter-spacing:1.5px; margin-top:16px; }
+    .story-back { background:var(--white); transform:rotateY(180deg); display:flex; align-items:center; justify-content:center; padding:60px 80px; border:1px solid var(--border); }
+    .story-back-inner { max-width:780px; }
+    .story-eyebrow { font-size:.68rem; font-weight:600; text-transform:uppercase; letter-spacing:2.5px; color:var(--accent); margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+    .story-eyebrow::before { content:''; width:24px; height:1px; background:var(--accent); }
+    .story-title { font-family:'Playfair Display',serif; font-size:1.7rem; font-weight:700; color:var(--text); line-height:1.2; margin-bottom:24px; }
+    .story-text { font-size:.95rem; color:var(--text-dim); line-height:1.85; }
+
+    /* ——— Media ——— */
+    .media-list { margin-top:52px; display:flex; flex-direction:column; }
+    .media-item { display:grid; grid-template-columns:120px 1fr auto; gap:28px; align-items:center; padding:22px 20px; border-bottom:1px solid var(--border); border-radius:8px; transition:background .3s; }
+    .media-item:hover { background:var(--accent-pale); }
+    .media-outlet { font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:var(--text-light); }
+    .media-title { font-family:'Playfair Display',serif; font-size:.98rem; font-weight:600; color:var(--text); margin-bottom:3px; line-height:1.4; }
+    .media-date { font-size:.7rem; color:var(--text-light); }
+    .media-link { font-size:.7rem; font-weight:600; color:var(--accent); text-decoration:none; border:1px solid rgba(45,90,61,.2); padding:7px 14px; border-radius:4px; transition:background .3s,color .3s; white-space:nowrap; }
+    .media-link:hover { background:var(--accent); color:white; }
+
+    /* ——— Contact ——— */
+    .contact-layout { display:grid; grid-template-columns:1fr 1fr; gap:80px; margin-top:60px; }
+    .contact-info-item { display:flex; gap:16px; align-items:flex-start; margin-bottom:26px; }
+    .contact-info-icon { width:40px; height:40px; background:var(--accent-pale); border:1px solid rgba(45,90,61,.15); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+    .contact-info-item h5 { font-size:.7rem; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:var(--text-light); margin-bottom:4px; }
+    .contact-info-item p { font-size:.84rem; color:var(--text-dim); line-height:1.6; }
+    .contact-note { background:var(--accent-pale); border:1px solid rgba(45,90,61,.15); border-radius:10px; padding:18px 22px; margin-top:24px; font-size:.82rem; color:var(--accent); line-height:1.6; }
+    .contact-form { display:flex; flex-direction:column; gap:13px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+    .form-group input,.form-group textarea,.form-group select { width:100%; padding:12px 14px; border-radius:6px; border:1px solid var(--border); font-family:'DM Sans',sans-serif; font-size:.86rem; background:var(--white); color:var(--text); outline:none; transition:border-color .3s,box-shadow .3s; }
+    .form-group input:focus,.form-group textarea:focus,.form-group select:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(45,90,61,.08); }
+    .form-group textarea { min-height:120px; resize:vertical; }
+    .btn-submit { display:inline-flex; align-items:center; gap:10px; background:var(--accent); color:white; padding:13px 32px; border-radius:6px; font-family:'DM Sans',sans-serif; font-weight:600; font-size:.86rem; border:none; letter-spacing:.3px; transition:background .3s,transform .3s,box-shadow .3s; align-self:flex-start; }
+    .btn-submit:hover { background:var(--accent-light); transform:translateY(-2px); box-shadow:0 10px 30px rgba(45,90,61,.25); }
+
+    /* ——— Footer ——— */
+    footer { background:var(--text); padding:60px 80px 40px; }
+    .footer-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:60px; padding-bottom:40px; border-bottom:1px solid rgba(255,255,255,.08); }
+    .footer-brand-name { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:white; margin-bottom:4px; }
+    .footer-brand-sub { font-size:.68rem; color:rgba(255,255,255,.35); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:14px; }
+    .footer-brand-desc { font-size:.8rem; color:rgba(255,255,255,.38); line-height:1.65; max-width:260px; }
+    .footer-col h5 { font-size:.62rem; text-transform:uppercase; letter-spacing:2px; color:rgba(255,255,255,.28); margin-bottom:16px; }
+    .footer-col a { display:block; color:rgba(255,255,255,.5); text-decoration:none; font-size:.82rem; margin-bottom:10px; transition:color .3s; }
+    .footer-col a:hover { color:white; }
+    .footer-bottom { max-width:1200px; margin:32px auto 0; display:flex; justify-content:space-between; align-items:center; }
+    .footer-bottom p { font-size:.72rem; color:rgba(255,255,255,.22); }
+
+    /* ——— Scroll Reveal ——— */
+    .reveal { opacity:0; transform:translateY(30px); transition:opacity .75s cubic-bezier(.23,1,.32,1),transform .75s cubic-bezier(.23,1,.32,1); }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* ——— Responsive ——— */
+    @media (max-width:1024px) {
+      .hero { grid-template-columns:1fr; min-height:auto; }
+      .hero-left { padding:120px 40px 60px; }
+      .hero-right { min-height:420px; }
+      .hero-credential-cards { display:none; }
+      .cv-layout { grid-template-columns:1fr; gap:40px; }
+      .cv-sidebar-grid { grid-template-columns:1fr 1fr; }
+      .research-grid { grid-template-columns:1fr; }
+      .research-card-full .card-front { grid-template-columns:1fr; }
+      .research-card-full .card-back { grid-template-columns:1fr; }
+      .teaching-grid { grid-template-columns:repeat(2,1fr); }
+      .contact-layout { grid-template-columns:1fr; gap:40px; }
+      .footer-inner { grid-template-columns:1fr 1fr; gap:32px; }
+      .section { padding:80px 40px; }
+      .nav { padding:20px 40px; }
+      footer { padding:60px 40px 40px; }
+      .edu-cards-row { grid-template-columns:1fr 1fr; }
+      .cv-memories { grid-template-columns:repeat(2,1fr); }
+      .story-back { padding:40px; }
+    }
+    @media (max-width:768px) {
+      .nav-links { display:none; position:fixed; inset:0; background:var(--bg); flex-direction:column; justify-content:center; align-items:center; gap:28px; z-index:999; }
+      .nav-links.open { display:flex; }
+      .nav-links a { font-size:1.1rem; }
+      .menu-toggle { display:flex; }
+      .teaching-grid { grid-template-columns:1fr; }
+      .media-item { grid-template-columns:1fr; gap:6px; }
+      .form-row { grid-template-columns:1fr; }
+      .footer-inner { grid-template-columns:1fr; }
+      .footer-bottom { flex-direction:column; gap:8px; }
+      .section { padding:60px 24px; }
+      .edu-cards-row { grid-template-columns:1fr; }
+      .cv-memories { grid-template-columns:repeat(2,1fr); }
+      .cv-sidebar-grid { grid-template-columns:1fr; }
+      .hero-right-stats { left:24px; right:24px; bottom:200px; }
+      .story-back { padding:32px 24px; }
+      .story-title { font-size:1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <a href="javascript:void(0)" class="nav-logo" onclick="navigateTo('home')">
+      <span class="nav-logo-name">Md Mahmudul Haque</span>
+      <span class="nav-logo-title">Applied Linguistics & Adult Education</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="javascript:void(0)" onclick="navigateTo('home')" data-page="home" class="active-link">Home</a>
+      <a href="javascript:void(0)" onclick="navigateTo('research')" data-page="research">Research</a>
+      <a href="javascript:void(0)" onclick="navigateTo('cv')" data-page="cv">CV</a>
+      <a href="javascript:void(0)" onclick="navigateTo('teaching')" data-page="teaching">Teaching</a>
+      <a href="javascript:void(0)" onclick="navigateTo('media')" data-page="media">Media</a>
+      <a href="javascript:void(0)" onclick="navigateTo('contact')" class="nav-cta">Contact</a>
+    </div>
+    <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ====== HOME ====== -->
+  <div class="page active" id="page-home">
+    <div class="hero">
+      <div class="hero-left">
+        <div class="hero-eyebrow">School of Education · North Dakota State University</div>
+        <h1 class="hero-name">Md Mahmudul<br>Haque, Ph.D. (c)</h1>
+        <p class="hero-credentials">M.A. University of Rajshahi · CELTA British Council<br>Fulbright FLTA · University of Georgia, USA</p>
+        <div class="hero-affiliation">
+          <span>🏛</span>
+          <span>Adult & Community Education · NDSU, Fargo, ND</span>
+        </div>
+        <p class="hero-bio">A multilingual educator and applied linguistics researcher with over 17 years of teaching experience across Bangladesh, Saudi Arabia, and the United States. His research centers on learner autonomy, metacognition, and EFL pedagogy in tertiary contexts.</p>
+        <div class="hero-stats">
+          <div>
+            <span class="hero-stat-num" id="statCitations">0</span>
+            <div class="hero-stat-label">Citations</div>
+          </div>
+          <div>
+            <span class="hero-stat-num" id="statPapers">0</span>
+            <div class="hero-stat-label">Publications</div>
+          </div>
+          <div>
+            <span class="hero-stat-num" id="statYears">0</span>
+            <div class="hero-stat-label">Years Teaching</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-right-pattern"></div>
+
+        <!-- Headshot: replace src with photo-headshot.jpg when ready -->
+        <div class="hero-photo-frame">
+          <div class="photo-placeholder-lines">
+            <span style="width:60px;"></span>
+            <span style="width:80px;"></span>
+            <span style="width:50px;"></span>
+          </div>
+          <p class="photo-placeholder-text">Upload<br>photo-headshot.jpg</p>
+        </div>
+
+        <!-- Credential cards -->
+        <div class="hero-credential-cards">
+          <div class="hero-cred-card">
+            <div class="hero-cred-icon">🏅</div>
+            <div>
+              <h5>Fulbright FLTA Scholar</h5>
+              <p>2009–2010 · University of Georgia, USA</p>
+            </div>
+          </div>
+          <div class="hero-cred-card">
+            <div class="hero-cred-icon">📄</div>
+            <div>
+              <h5>Critical Digital Pedagogy</h5>
+              <p>45 citations · Saudi Journal of Language Studies</p>
+            </div>
+          </div>
+          <div class="hero-cred-card">
+            <div class="hero-cred-icon">💰</div>
+            <div>
+              <h5>Research Grant G.R.P-275-39</h5>
+              <p>King Khalid University, Saudi Arabia</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats row -->
+        <div class="hero-right-stats">
+          <div class="hero-right-stat">
+            <strong>118</strong>
+            <span>Total Citations</span>
+          </div>
+          <div class="hero-right-stat">
+            <strong>7</strong>
+            <span>Publications</span>
+          </div>
+          <div class="hero-right-stat">
+            <strong>17+</strong>
+            <span>Years Teaching</span>
+          </div>
+        </div>
+
+        <div class="hero-right-quote">
+          <span class="hero-quote-mark">"</span>
+          <p class="hero-quote-text">Learner autonomy is not a destination — it is a dynamic process of becoming.</p>
+          <p class="hero-quote-attr">— Md Mahmudul Haque</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Marquee -->
+    <div class="marquee-strip">
+      <div class="marquee-track">
+        <span>North Dakota State University</span><span class="marquee-dot">·</span>
+        <span>Fulbright Scholar</span><span class="marquee-dot">·</span>
+        <span>King Khalid University</span><span class="marquee-dot">·</span>
+        <span>Quality Matters Reviewer</span><span class="marquee-dot">·</span>
+        <span>Innovation in Language Learning</span><span class="marquee-dot">·</span>
+        <span>Arab World English Journal</span><span class="marquee-dot">·</span>
+        <span>Korea TESOL Journal</span><span class="marquee-dot">·</span>
+        <span>University of Malaya</span><span class="marquee-dot">·</span>
+        <span>North Dakota State University</span><span class="marquee-dot">·</span>
+        <span>Fulbright Scholar</span><span class="marquee-dot">·</span>
+        <span>King Khalid University</span><span class="marquee-dot">·</span>
+        <span>Quality Matters Reviewer</span><span class="marquee-dot">·</span>
+        <span>Innovation in Language Learning</span><span class="marquee-dot">·</span>
+        <span>Arab World English Journal</span><span class="marquee-dot">·</span>
+        <span>Korea TESOL Journal</span><span class="marquee-dot">·</span>
+        <span>University of Malaya</span><span class="marquee-dot">·</span>
+      </div>
+    </div>
+  </div><!-- end page-home -->
+
+  <!-- ====== RESEARCH ====== -->
+  <div class="page" id="page-research">
+    <div style="padding-top:80px;"></div>
+    <section class="section">
+      <div class="reveal">
+        <div class="section-eyebrow">Research</div>
+        <h2 class="section-title">Published Works</h2>
+        <p class="section-desc">7 peer-reviewed publications spanning learner autonomy, metacognition, critical digital pedagogy, and EFL education. Ranked by citation count. Hover any card to read the abstract.</p>
+      </div>
+
+      <!-- 2x3 grid: 6 cards -->
+      <div class="research-grid">
+
+        <!-- Card 1: 45 citations -->
+        <div class="research-card-wrapper reveal">
+          <div class="research-card">
+            <div class="card-front">
+              <div>
+                <div class="card-journal">Saudi Journal of Language Studies · 2021</div>
+                <div class="card-title">From Critical Pedagogy to Critical Digital Pedagogy: A Prospective Model for EFL Classrooms</div>
+                <div class="card-authors">Masood, M.M. & Haque, M.M.</div>
+              </div>
+              <div class="card-meta">
+                <div class="card-meta-item">📖 <strong>45</strong> citations</div>
+                <div class="card-meta-item">📅 <strong>2021</strong></div>
+              </div>
+            </div>
+            <div class="card-back">
+              <div>
+                <div class="card-back-label">Abstract</div>
+                <p class="card-abstract">Proposes a prospective model extending critical pedagogy into digital environments for EFL classrooms, addressing how critical digital literacy can transform language teaching practice in the 21st century.</p>
+              </div>
+              <div>
+                <div class="card-back-stats">
+                  <div class="card-back-stat"><strong>45</strong><span>Citations</span></div>
+                  <div class="card-back-stat"><strong>2021</strong><span>Published</span></div>
+                </div>
+                <a href="https://doi.org/10.1108/SJLS-03-2021-0005" class="card-back-link" target="_blank">View Paper →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: 22 citations -->
+        <div class="research-card-wrapper reveal">
+          <div class="research-card">
+            <div class="card-front">
+              <div>
+                <div class="card-journal">Arab World English Journal · 2019</div>
+                <div class="card-title">From Cognition, Metacognition to Autonomy: A Framework for Understanding Language Learning Dynamics</div>
+                <div class="card-authors">Haque, M.M.</div>
+              </div>
+              <div class="card-meta">
+                <div class="card-meta-item">📖 <strong>22</strong> citations</div>
+                <div class="card-meta-item">📅 <strong>2019</strong></div>
+              </div>
+            </div>
+            <div class="card-back">
+              <div>
+                <div class="card-back-label">Abstract</div>
+                <p class="card-abstract">Traces the cognitive pathway from general cognition through metacognition toward learner autonomy, proposing a conceptual framework for how EFL learners develop self-directed learning capabilities.</p>
+              </div>
+              <div>
+                <div class="card-back-stats">
+                  <div class="card-back-stat"><strong>22</strong><span>Citations</span></div>
+                  <div class="card-back-stat"><strong>2019</strong><span>Published</span></div>
+                </div>
+                <a href="#" class="card-back-link" target="_blank">View Paper →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: 19 citations -->
+        <div class="research-card-wrapper reveal">
+          <div class="research-card">
+            <div class="card-front">
+              <div>
+                <div class="card-journal">Innovation in Language Learning and Teaching · 2023</div>
+                <div class="card-title">Revisiting Saudi EFL Learners' Autonomy: A Quantitative Study</div>
+                <div class="card-authors">Haque, M.M., Jaashan, H.M. & Hasan, M.Z.</div>
+              </div>
+              <div class="card-meta">
+                <div class="card-meta-item">📖 <strong>19</strong> citations</div>
+                <div class="card-meta-item">📅 <strong>2023</strong></div>
+              </div>
+            </div>
+            <div class="card-back">
+              <div>
+                <div class="card-back-label">Abstract</div>
+                <p class="card-abstract">Revisits the trichotomy dimensions of learner autonomy among Saudi EFL learners, examining the relationship between autonomy beliefs and actual autonomous behaviors in tertiary-level educational contexts.</p>
+              </div>
+              <div>
+                <div class="card-back-stats">
+                  <div class="card-back-stat"><strong>19</strong><span>Citations</span></div>
+                  <div class="card-back-stat"><strong>2023</strong><span>Published</span></div>
+                </div>
+                <a href="https://doi.org/10.1080/17501229.2023.2166512" class="card-back-link" target="_blank">View Paper →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: 17 citations -->
+        <div class="research-card-wrapper reveal">
+          <div class="research-card">
+            <div class="card-front">
+              <div>
+                <div class="card-journal">Korea TESOL Journal · 2018</div>
+                <div class="card-title">Metacognition: A Catalyst in Fostering Learner Autonomy for ESL/EFL Learners</div>
+                <div class="card-authors">Haque, M.M.</div>
+              </div>
+              <div class="card-meta">
+                <div class="card-meta-item">📖 <strong>17</strong> citations</div>
+                <div class="card-meta-item">📅 <strong>2018</strong></div>
+              </div>
+            </div>
+            <div class="card-back">
+              <div>
+                <div class="card-back-label">Abstract</div>
+                <p class="card-abstract">Explores how metacognitive awareness serves as a catalyst for developing learner autonomy in ESL/EFL contexts, arguing that self-regulation and reflective thinking are central to independent language learning.</p>
+              </div>
+              <div>
+                <div class="card-back-stats">
+                  <div class="card-back-stat"><strong>17</strong><span>Citations</span></div>
+                  <div class="card-back-stat"><strong>2018</strong><span>Published</span></div>
+                </div>
+                <a href="#" class="card-back-link" target="_blank">View Paper →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5: 14 citations -->
+        <div class="research-card-wrapper reveal">
+          <div class="research-card">
+            <div class="card-front">
+              <div>
+                <div class="card-journal">Arab World English Journal · 2013</div>
+                <div class="card-title">Code Mixing in the KSA: A Case Study of Expatriate Bangladeshi and Indian ESL Teachers</div>
+                <div class="card-authors">Begum, T. & Haque, M.M.</div>
+              </div>
+              <div class="card-meta">
+                <div class="card-meta-item">📖 <strong>14</strong> citations</div>
+                <div class="card-meta-item">📅 <strong>2013</strong></div>
+              </div>
+            </div>
+            <div class="card-back">
+              <div>
+                <div class="card-back-label">Abstract</div>
+                <p class="card-abstract">A case study examining code-mixing practices among expatriate Bangladeshi and Indian ESL teachers in Saudi Arabia, analyzing linguistic and sociocultural factors driving language alternation in professional educational settings.</p>
+              </div>
+              <div>
+                <div class="card-back-stats">
+                  <div class="card-back-stat"><strong>14</strong><span>Citations</span></div>
+                  <div class="card-back-stat"><strong>2013</strong><span>Published</span></div>
+                </div>
+                <a href="#" class="card-back-link" target="_blank">View Paper →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6: 1 citation -->
+        <div class="research-card-wrapper reveal">
+          <div class="research-card">
+            <div class="card-front">
+              <div>
+                <div class="card-journal">Bangladesh Research Foundation Journal · 2013</div>
+                <div class="card-title">A Study on Prospects & Problems of CLT in Secondary Level Education in Bangladesh</div>
+                <div class="card-authors">Arefeen, M.S., Akter, T. & Haque, M.</div>
+              </div>
+              <div class="card-meta">
+                <div class="card-meta-item">📖 <strong>1</strong> citation</div>
+                <div class="card-meta-item">📅 <strong>2013</strong></div>
+              </div>
+            </div>
+            <div class="card-back">
+              <div>
+                <div class="card-back-label">Abstract</div>
+                <p class="card-abstract">Investigates practical prospects and challenges of implementing Communicative Language Teaching at the secondary level in Bangladesh, identifying systemic barriers to CLT adoption through classroom observations and teacher interviews.</p>
+              </div>
+              <div>
+                <div class="card-back-stats">
+                  <div class="card-back-stat"><strong>1</strong><span>Citation</span></div>
+                  <div class="card-back-stat"><strong>2013</strong><span>Published</span></div>
+                </div>
+                <a href="#" class="card-back-link" target="_blank">View Paper →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end research-grid -->
+
+      <!-- 7th card: full width -->
+      <div class="research-card-full reveal">
+        <div class="research-card">
+          <div class="card-front">
+            <div>
+              <div class="card-journal">King Khalid University Journal for Humanities · 2015</div>
+              <div class="card-title">Towards Bilingual EFL Classrooms: Perspectives from Multinational Pedagogues</div>
+              <div class="card-authors">Begum, T. & Haque, M.M.</div>
+              <div class="card-meta" style="margin-top:16px;">
+                <div class="card-meta-item">📖 <strong>0</strong> citations</div>
+                <div class="card-meta-item">📅 <strong>2015</strong></div>
+              </div>
+            </div>
+            <div>
+              <p style="font-size:.84rem;color:var(--text-dim);line-height:1.7;">Examines multinational teachers' perspectives on integrating bilingual approaches in EFL classrooms, highlighting how diverse pedagogical backgrounds shape attitudes toward L1 use in language instruction.</p>
+            </div>
+          </div>
+          <div class="card-back">
+            <div>
+              <div class="card-back-label">Abstract</div>
+              <p class="card-abstract">Examines multinational teachers' perspectives on integrating bilingual approaches in EFL classrooms, highlighting how diverse pedagogical backgrounds shape attitudes toward L1 use in language instruction. The study draws on teacher surveys and interviews across Saudi Arabia, contributing to debates on the role of the mother tongue in foreign language education.</p>
+              <a href="#" class="card-back-link" target="_blank">View Paper →</a>
+            </div>
+            <div class="card-back-stats">
+              <div class="card-back-stat"><strong>0</strong><span>Citations</span></div>
+              <div class="card-back-stat"><strong>2015</strong><span>Published</span></div>
+              <div class="card-back-stat"><strong>KKU</strong><span>Journal</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </div><!-- end page-research -->
+
+  <!-- ====== CV ====== -->
+  <div class="page" id="page-cv">
+    <div style="padding-top:80px;"></div>
+    <section class="section">
+      <div class="reveal">
+        <div class="section-eyebrow">Curriculum Vitae</div>
+        <h2 class="section-title">Credentials & Experience</h2>
+      </div>
+
+      <!-- Memory flip photos: upload photo-memory1.jpg through photo-memory4.jpg -->
+      <div class="cv-memories reveal">
+        <div class="memory-flip-wrapper">
+          <div class="memory-flip-card">
+            <div class="memory-front">
+              <div class="memory-placeholder-icon">📸</div>
+              <div class="memory-placeholder-label">Upload photo-memory1.jpg</div>
+            </div>
+            <div class="memory-back">
+              <p class="memory-caption">[Add Caption]</p>
+              <p class="memory-date">[Add Date]</p>
+              <p class="memory-desc">[Add a short description of this memory.]</p>
+            </div>
+          </div>
+        </div>
+        <div class="memory-flip-wrapper">
+          <div class="memory-flip-card">
+            <div class="memory-front">
+              <div class="memory-placeholder-icon">📸</div>
+              <div class="memory-placeholder-label">Upload photo-memory2.jpg</div>
+            </div>
+            <div class="memory-back">
+              <p class="memory-caption">[Add Caption]</p>
+              <p class="memory-date">[Add Date]</p>
+              <p class="memory-desc">[Add a short description of this memory.]</p>
+            </div>
+          </div>
+        </div>
+        <div class="memory-flip-wrapper">
+          <div class="memory-flip-card">
+            <div class="memory-front">
+              <div class="memory-placeholder-icon">📸</div>
+              <div class="memory-placeholder-label">Upload photo-memory3.jpg</div>
+            </div>
+            <div class="memory-back">
+              <p class="memory-caption">[Add Caption]</p>
+              <p class="memory-date">[Add Date]</p>
+              <p class="memory-desc">[Add a short description of this memory.]</p>
+            </div>
+          </div>
+        </div>
+        <div class="memory-flip-wrapper">
+          <div class="memory-flip-card">
+            <div class="memory-front">
+              <div class="memory-placeholder-icon">📸</div>
+              <div class="memory-placeholder-label">Upload photo-memory4.jpg</div>
+            </div>
+            <div class="memory-back">
+              <p class="memory-caption">[Add Caption]</p>
+              <p class="memory-date">[Add Date]</p>
+              <p class="memory-desc">[Add a short description of this memory.]</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cv-layout">
+
+        <!-- SIDEBAR 2x2 -->
+        <div>
+          <div class="cv-sidebar-grid">
+            <div class="cv-sidebar-card reveal">
+              <h4>Current Position</h4>
+              <p><strong>Graduate Teaching Assistant</strong></p>
+              <p>Department of English</p>
+              <p>North Dakota State University</p>
+              <p style="margin-top:8px;font-size:.7rem;color:var(--text-light);">August 2022 – Present</p>
+            </div>
+            <div class="cv-sidebar-card reveal">
+              <h4>Research Interests</h4>
+              <p>· Learner Autonomy</p>
+              <p>· Metacognition in Language Learning</p>
+              <p>· EFL/ESL Pedagogy</p>
+              <p>· Critical Digital Pedagogy</p>
+              <p>· Adult & Community Education</p>
+            </div>
+            <div class="cv-sidebar-card reveal">
+              <h4>Contact</h4>
+              <p><strong>Email:</strong> mdmahmudul.haque@ndus.edu</p>
+              <p><strong>Phone:</strong> 701-729-8318</p>
+              <p><strong>Address:</strong> 1614 11th Ave N</p>
+              <p>Fargo, ND 58102</p>
+            </div>
+            <div class="cv-sidebar-card reveal">
+              <h4>Academic Metrics</h4>
+              <p><strong>Total Citations:</strong> 118</p>
+              <p><strong>Publications:</strong> 7</p>
+              <p><strong>h-index:</strong> <a href="https://scholar.google.com/citations?user=cN5F0GEAAAAJ" target="_blank" style="color:var(--accent);text-decoration:none;">View Scholar</a></p>
+              <p><strong>Years Active:</strong> 17+</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAIN CV -->
+        <div>
+
+          <!-- Education: horizontal cards -->
+          <div class="cv-section-block reveal">
+            <div class="cv-section-label">Education</div>
+            <div class="edu-cards-row">
+              <div class="edu-card">
+                <div class="edu-card-year">Anticipated Aug 2026</div>
+                <div class="edu-card-degree">PhD in Adult & Community Education</div>
+                <div class="edu-card-uni">North Dakota State University, USA</div>
+                <div class="edu-card-desc">School of Education. Currently ongoing.</div>
+              </div>
+              <div class="edu-card">
+                <div class="edu-card-year">2019–2022</div>
+                <div class="edu-card-degree">PhD in Applied Linguistics (Incomplete)</div>
+                <div class="edu-card-uni">University of Malaya, Malaysia</div>
+                <div class="edu-card-desc">Proposal defended: Exploring EFL Learners' Autonomy in Saudi Arabian Educational Contexts.</div>
+              </div>
+              <div class="edu-card">
+                <div class="edu-card-year">Feb 2007 · Aug 2005</div>
+                <div class="edu-card-degree">M.A. & B.A. (Hons) in English</div>
+                <div class="edu-card-uni">University of Rajshahi, Bangladesh</div>
+                <div class="edu-card-desc">Department of English. M.A. graduated Feb 2007. B.A. (Hons) graduated Aug 2005.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Academic Positions -->
+          <div class="cv-section-block reveal">
+            <div class="cv-section-label">Academic Positions</div>
+            <div class="cv-entry">
+              <div class="cv-year">2022–Present</div>
+              <div>
+                <div class="cv-entry-title">Graduate Teaching Assistant</div>
+                <div class="cv-entry-sub">Department of English · North Dakota State University, USA</div>
+                <div class="cv-entry-desc">Designs syllabi, delivers lectures, assesses writing portfolios, holds office hours.</div>
+              </div>
+            </div>
+            <div class="cv-entry">
+              <div class="cv-year">2011–2022</div>
+              <div>
+                <div class="cv-entry-title">Lecturer</div>
+                <div class="cv-entry-sub">English Language Center · King Khalid University, Saudi Arabia</div>
+                <div class="cv-entry-desc">11 years teaching EFL. Designed curricula, administered assessments, served on examination, accreditation, and quality committees.</div>
+              </div>
+            </div>
+            <div class="cv-entry">
+              <div class="cv-year">2009–2010</div>
+              <div>
+                <div class="cv-entry-title">Adjunct Faculty (Bengali) — Fulbright FLTA</div>
+                <div class="cv-entry-sub">Department of Religion · University of Georgia, USA</div>
+                <div class="cv-entry-desc">Taught Bengali under the Fulbright Foreign Language Teaching Assistant Program.</div>
+              </div>
+            </div>
+            <div class="cv-entry">
+              <div class="cv-year">2008–2011</div>
+              <div>
+                <div class="cv-entry-title">Lecturer</div>
+                <div class="cv-entry-sub">Dept of English · International Islamic University Chittagong, Bangladesh</div>
+                <div class="cv-entry-desc">Delivered lectures, designed assessments, advised students, served on committees.</div>
+              </div>
+            </div>
+            <div class="cv-entry">
+              <div class="cv-year">2010–2011</div>
+              <div>
+                <div class="cv-entry-title">Lecturer (Part-time)</div>
+                <div class="cv-entry-sub">Institute of Modern Languages · University of Dhaka, Bangladesh</div>
+              </div>
+            </div>
+            <div class="cv-entry">
+              <div class="cv-year">2007–2008</div>
+              <div>
+                <div class="cv-entry-title">Lecturer</div>
+                <div class="cv-entry-sub">Dept of English · Northern University Bangladesh</div>
+                <div class="cv-entry-desc">First teaching position. Designed curricula, delivered lectures, advised students.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Awards: horizontal cards -->
+          <div class="cv-section-block reveal">
+            <div class="cv-section-label">Awards & Honors</div>
+            <div class="edu-cards-row">
+              <div class="edu-card">
+                <div class="edu-card-year">2009–2010</div>
+                <div class="edu-card-degree">Fulbright FLTA Scholarship</div>
+                <div class="edu-card-uni">Institute of International Education, USA</div>
+                <div class="edu-card-desc">Prestigious U.S. government exchange scholarship. Placed at the University of Georgia to teach Bengali and engage in cultural exchange.</div>
+                <div class="award-badge">🏅 U.S. Government Fellowship</div>
+                <!-- Upload photo-award.jpg when ready -->
+                <div style="margin-top:10px;height:90px;background:var(--surface);border-radius:8px;border:1px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:.6rem;color:var(--text-light);text-transform:uppercase;letter-spacing:1px;">Upload photo-award.jpg</div>
+              </div>
+              <div class="edu-card">
+                <div class="edu-card-year">2017</div>
+                <div class="edu-card-degree">Certificate of Excellence in E-Learning</div>
+                <div class="edu-card-uni">King Khalid University, Saudi Arabia</div>
+                <div class="edu-card-desc">Awarded for significant performance in e-learning during academic year 2016–2017 at the Faculty of Languages and Translation.</div>
+                <div class="award-badge">🏅 Excellence Award</div>
+              </div>
+              <div class="edu-card">
+                <div class="edu-card-year">Ongoing</div>
+                <div class="edu-card-degree">Research Grant G.R.P-275-39</div>
+                <div class="edu-card-uni">Deanship of Scientific Research · King Khalid University</div>
+                <div class="edu-card-desc">Funded project: "Fostering Learner Autonomy for Tertiary Level EFL Students in Saudi Arabia."</div>
+                <div class="award-badge">💰 Research Grant</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Languages -->
+          <div class="cv-section-block reveal">
+            <div class="cv-section-label">Languages</div>
+            <div class="edu-cards-row" style="grid-template-columns:repeat(5,1fr);">
+              <div class="edu-card">
+                <div class="edu-card-year">Mother Tongue</div>
+                <div class="edu-card-degree">Bangla</div>
+                <div class="edu-card-desc">Native proficiency</div>
+              </div>
+              <div class="edu-card">
+                <div class="edu-card-year">Proficient</div>
+                <div class="edu-card-degree">English</div>
+                <div class="edu-card-desc">Academic & professional</div>
+              </div>
+              <div class="edu-card">
+                <div class="edu-card-year">Survival</div>
+                <div class="edu-card-degree">Arabic</div>
+                <div class="edu-card-desc">Conversational</div>
+              </div>
+              <div class="edu-card">
+                <div class="edu-card-year">Survival</div>
+                <div class="edu-card-degree">Hindi</div>
+                <div class="edu-card-desc">Conversational</div>
+              </div>
+              <div class="edu-card">
+                <div class="edu-card-year">Survival</div>
+                <div class="edu-card-degree">Urdu</div>
+                <div class="edu-card-desc">Conversational</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Technology -->
+          <div class="cv-section-block reveal">
+            <div class="cv-section-label">Technology & Tools</div>
+            <div class="edu-cards-row">
+              <div class="edu-card">
+                <div class="edu-card-degree">Microsoft Office</div>
+                <div class="edu-card-desc">Word · PowerPoint · Excel</div>
+              </div>
+              <div class="edu-card">
+                <div class="edu-card-degree">Learning Management Systems</div>
+                <div class="edu-card-desc">Blackboard · Cambridge LMS · Cambridge One</div>
+              </div>
+              <div class="edu-card">
+                <div class="edu-card-degree">Quality Matters (QM)</div>
+                <div class="edu-card-desc">Certified peer reviewer · Multiple QM rubric certifications since 2013</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Professional Memberships -->
+          <div class="cv-section-block reveal">
+            <div class="cv-section-label">Professional Memberships</div>
+            <div class="cv-entry">
+              <div class="cv-year">2017–Present</div>
+              <div>
+                <div class="cv-entry-title">Peer Reviewer</div>
+                <div class="cv-entry-sub">Quality Matters (QM), Maryland, USA</div>
+              </div>
+            </div>
+            <div class="cv-entry">
+              <div class="cv-year">2021–2022</div>
+              <div>
+                <div class="cv-entry-title">Head, Marks Verification Committee</div>
+                <div class="cv-entry-sub">English Language Center · King Khalid University, Saudi Arabia</div>
+              </div>
+            </div>
+            <div class="cv-entry">
+              <div class="cv-year">2017–2018</div>
+              <div>
+                <div class="cv-entry-title">Head, Academic Development & Quality</div>
+                <div class="cv-entry-sub">Faculty of Languages and Translation · King Khalid University</div>
+              </div>
+            </div>
+            <div class="cv-entry">
+              <div class="cv-year">2018–2019</div>
+              <div>
+                <div class="cv-entry-title">Member, NCAAA Accreditation Committee</div>
+                <div class="cv-entry-sub">Faculty of Languages and Translation · King Khalid University</div>
+              </div>
+            </div>
+            <div class="cv-entry">
+              <div class="cv-year">2010</div>
+              <div>
+                <div class="cv-entry-title">Member, Fulbright Alumni Association</div>
+                <div class="cv-entry-sub">Georgia Chapter, USA</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </div><!-- end page-cv -->
+
+  <!-- ====== TEACHING ====== -->
+  <div class="page" id="page-teaching">
+    <div style="padding-top:80px;"></div>
+    <section class="section">
+
+      <!-- CONFERENCES -->
+      <div class="reveal">
+        <div class="section-eyebrow">Conferences & Presentations</div>
+        <h2 class="section-title">Scholarly Engagement</h2>
+        <p class="section-desc">Presentations, webinars, and symposia across Saudi Arabia, Malaysia, the United States, and Nepal.</p>
+      </div>
+
+      <div class="teaching-grid">
+        <div class="course-card reveal">
+          <div class="course-level">Conference Paper · 2023</div>
+          <div class="course-name">Revisiting Saudi EFL Learners' Autonomy</div>
+          <div class="course-place">Innovation in Language Learning Conference</div>
+          <p class="course-desc">Presented quantitative findings on trichotomy aspects of Saudi EFL learners' autonomy beliefs and practices in tertiary contexts.</p>
+          <span class="course-tag">Peer-Reviewed</span>
+        </div>
+        <div class="course-card reveal">
+          <div class="course-level">Research Day · April 2019</div>
+          <div class="course-name">Cognition, Metacognition and Autonomy</div>
+          <div class="course-place">14th Research Day · King Khalid University, KSA</div>
+          <p class="course-desc">Presented a framework tracing the cognitive pathway from metacognition toward EFL learner autonomy at the annual faculty research day.</p>
+          <span class="course-tag">Invited Talk</span>
+        </div>
+        <div class="course-card reveal">
+          <div class="course-level">International Conference · Oct 2016</div>
+          <div class="course-name">Metacognition in Fostering Learner Autonomy</div>
+          <div class="course-place">1st Int'l EFL Education Conference · University of Jeddah</div>
+          <p class="course-desc">Presented at the inaugural international EFL conference on how metacognitive strategies foster autonomous language learning.</p>
+          <span class="course-tag">International</span>
+        </div>
+        <div class="course-card reveal">
+          <div class="course-level">Seminar · Oct 2016</div>
+          <div class="course-name">Metacognition & Learner Autonomy: An Overview</div>
+          <div class="course-place">Language Research Center · King Khalid University, KSA</div>
+          <p class="course-desc">Delivered an overview seminar on the intersection of metacognition and learner autonomy for faculty researchers and graduate students.</p>
+          <span class="course-tag">Seminar</span>
+        </div>
+        <div class="course-card reveal">
+          <div class="course-level">Symposium · Nov 2021</div>
+          <div class="course-name">2nd Int'l Symposium on Applied Linguistics Research</div>
+          <div class="course-place">Prince Sultan University, Saudi Arabia (Virtual)</div>
+          <p class="course-desc">Participated in the applied linguistics symposium addressing current research trends in EFL and language education globally.</p>
+          <span class="course-tag">Symposium</span>
+        </div>
+        <div class="course-card reveal">
+          <div class="course-level">Regional Conference · Feb 2021</div>
+          <div class="course-name">Critical Thinking in English Language Teaching</div>
+          <div class="course-place">South Asian Online Conference · U.S. Embassy, Nepal</div>
+          <p class="course-desc">Five-day regional conference organized by the Regional English Language Office of the American Embassy, Kathmandu.</p>
+          <span class="course-tag">Regional</span>
+        </div>
+      </div>
+
+      <!-- TEACHING COURSES -->
+      <div class="reveal" style="margin-top:80px;">
+        <div class="section-eyebrow">Teaching Experience</div>
+        <h2 class="section-title">Courses Taught</h2>
+        <p class="section-desc">Over 17 years of university-level instruction across Bangladesh, Saudi Arabia, and the United States.</p>
+      </div>
+
+      <div class="teaching-grid">
+        <div class="course-card reveal">
+          <div class="course-level">Graduate Teaching Assistant</div>
+          <div class="course-name">English Composition & Writing</div>
+          <div class="course-place">NDSU, USA · 2022–Present</div>
+          <p class="course-desc">Designs syllabi, delivers lectures, assesses writing portfolios, and holds office hours for undergraduate students in the Department of English.</p>
+          <span class="course-tag">Ongoing</span>
+        </div>
+        <div class="course-card reveal">
+          <div class="course-level">University Lecturer · 11 Years</div>
+          <div class="course-name">English as a Foreign Language (EFL)</div>
+          <div class="course-place">King Khalid University, Saudi Arabia · 2011–2022</div>
+          <p class="course-desc">Taught EFL courses, designed curricula, administered assessments, and served on examination, accreditation, and quality committees.</p>
+          <span class="course-tag">EFL · Tertiary</span>
+        </div>
+        <div class="course-card reveal">
+          <div class="course-level">University Lecturer</div>
+          <div class="course-name">English Language & Literature</div>
+          <div class="course-place">Int'l Islamic University Chittagong · 2008–2011</div>
+          <p class="course-desc">Delivered lectures, designed and administered assessments, advised students on academic matters, and executed committee responsibilities.</p>
+          <span class="course-tag">Undergraduate</span>
+        </div>
+        <div class="course-card reveal">
+          <div class="course-level">Fulbright FLTA · Adjunct Faculty</div>
+          <div class="course-name">Bengali Language</div>
+          <div class="course-place">University of Georgia, USA · 2009–2010</div>
+          <p class="course-desc">Taught Bengali under the Fulbright Foreign Language Teaching Assistant Program. Designed syllabus, delivered lectures, assessed portfolios.</p>
+          <span class="course-tag">Fulbright · USA</span>
+        </div>
+        <div class="course-card reveal">
+          <div class="course-level">Part-Time Lecturer</div>
+          <div class="course-name">English Language Instruction</div>
+          <div class="course-place">University of Dhaka (IML) · 2010–2011</div>
+          <p class="course-desc">Delivered lectures, designed and administered assessments, graded scripts, and held office hours at the Institute of Modern Languages.</p>
+          <span class="course-tag">Part-Time</span>
+        </div>
+        <div class="course-card reveal">
+          <div class="course-level">First Teaching Position</div>
+          <div class="course-name">English Language & Literature</div>
+          <div class="course-place">Northern University Bangladesh · 2007–2008</div>
+          <p class="course-desc">Designed curricula, delivered lectures, administered exams, advised students, and served on academic committees at the start of his career.</p>
+          <span class="course-tag">First Position</span>
+        </div>
+      </div>
+
+      <!-- Wide story flip card -->
+      <div class="story-flip-wrapper reveal">
+        <div class="story-flip-card">
+          <div class="story-front">
+            <span class="story-front-icon">🎓</span>
+            <div class="story-front-content">
+              <div class="story-front-label">A Life in Teaching</div>
+              <div class="story-front-title">From Dhaka to Fargo — A Journey Across Classrooms</div>
+              <div class="story-front-hint">Hover to read the story →</div>
+            </div>
+          </div>
+          <div class="story-back">
+            <div class="story-back-inner">
+              <div class="story-eyebrow">Personal Story</div>
+              <h3 class="story-title">From Dhaka to Fargo — A Journey Across Classrooms</h3>
+              <p class="story-text">I began teaching English in 2007 at a small university in Bangladesh, driven by a simple belief: that language opens doors. That belief took me to the University of Georgia as a Fulbright scholar in 2009, where I taught Bengali and discovered how much you learn when you become the student again. Over the next decade I taught thousands of students across Saudi Arabia, earning a research grant to study how learners become independent thinkers. I published across international journals, organized research days, and sat on accreditation committees — but the classroom was always where it mattered most. Today, as a doctoral candidate at NDSU in Fargo, I am still asking the same question I started with in 2007: how do we help learners trust themselves?</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </div><!-- end page-teaching -->
+
+  <!-- ====== MEDIA ====== -->
+  <div class="page" id="page-media">
+    <div style="padding-top:80px;"></div>
+    <section class="section">
+      <div class="reveal">
+        <div class="section-eyebrow">Media & Press</div>
+        <h2 class="section-title">Webinars & Workshops</h2>
+        <p class="section-desc">Selected participation in international symposia, virtual conferences, and professional development events.</p>
+      </div>
+      <div class="media-list">
+        <div class="media-item reveal">
+          <div class="media-outlet">PSU · Nov 2021</div>
+          <div class="media-content">
+            <div class="media-title">2nd International Symposium on Applied Linguistics Research</div>
+            <div class="media-date">November 6–7, 2021 · Prince Sultan University, Saudi Arabia</div>
+          </div>
+          <a href="#" class="media-link">View</a>
+        </div>
+        <div class="media-item reveal">
+          <div class="media-outlet">U.S. Embassy · Oct 2021</div>
+          <div class="media-content">
+            <div class="media-title">Celebrating 75 Years of Fulbright: U.S.–Bangladesh Together Towards Tomorrow</div>
+            <div class="media-date">October 27–28, 2021 · American Embassy, Bangladesh</div>
+          </div>
+          <a href="#" class="media-link">View</a>
+        </div>
+        <div class="media-item reveal">
+          <div class="media-outlet">UTM · Sep 2021</div>
+          <div class="media-content">
+            <div class="media-title">Identifying Researchable Topics and Transforming Them into Titles</div>
+            <div class="media-date">September 12, 2021 · Universiti Teknologi Malaysia & Mu'tah University, Jordan</div>
+          </div>
+          <a href="#" class="media-link">View</a>
+        </div>
+        <div class="media-item reveal">
+          <div class="media-outlet">RELOUSA · Feb 2021</div>
+          <div class="media-content">
+            <div class="media-title">South Asian Regional Online Conference on Critical Thinking in English Language</div>
+            <div class="media-date">February 20–25, 2021 · Regional English Language Office, U.S. Embassy, Nepal</div>
+          </div>
+          <a href="#" class="media-link">View</a>
+        </div>
+        <div class="media-item reveal">
+          <div class="media-outlet">KKU · Apr 2018</div>
+          <div class="media-content">
+            <div class="media-title">Third Annual Forum: Modern Strategies in Teaching English</div>
+            <div class="media-date">April 14, 2018 · Joint Programs, King Khalid University, Saudi Arabia</div>
+          </div>
+          <a href="#" class="media-link">View</a>
+        </div>
+      </div>
+    </section>
+  </div><!-- end page-media -->
+
+  <!-- ====== CONTACT ====== -->
+  <div class="page" id="page-contact">
+    <div style="padding-top:80px;"></div>
+    <section class="section">
+      <div class="reveal">
+        <div class="section-eyebrow">Contact</div>
+        <h2 class="section-title">Get In Touch</h2>
+      </div>
+      <div class="contact-layout">
+        <div class="reveal">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">🏛</div>
+            <div>
+              <h5>Address</h5>
+              <p>1614 11th Avenue North<br>Fargo, ND 58102<br>United States</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">✉️</div>
+            <div>
+              <h5>Email</h5>
+              <p>mdmahmudul.haque@ndus.edu</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📞</div>
+            <div>
+              <h5>Phone</h5>
+              <p>701-729-8318</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">🔗</div>
+            <div>
+              <h5>Academic Profiles</h5>
+              <p>
+                <a href="https://scholar.google.com/citations?user=cN5F0GEAAAAJ&hl=en" target="_blank" style="color:var(--accent);text-decoration:none;">Google Scholar</a>
+              </p>
+            </div>
+          </div>
+          <div class="contact-note">
+            📬 <strong>For research inquiries or collaboration:</strong> Please include a brief description of your interest and relevant background. Response within 2–3 business days.
+          </div>
+        </div>
+        <div class="reveal">
+          <!-- Replace [YOUR_FORM_ID] with your Formspree endpoint -->
+          <form action="https://formspree.io/f/[YOUR_FORM_ID]" method="POST" class="contact-form">
+            <div class="form-row">
+              <div class="form-group"><input type="text" name="name" placeholder="Full Name" required></div>
+              <div class="form-group"><input type="email" name="email" placeholder="Email Address" required></div>
+            </div>
+            <div class="form-group"><input type="text" name="institution" placeholder="Institution / Affiliation"></div>
+            <div class="form-group">
+              <select name="subject">
+                <option value="" disabled selected>Reason for Contact</option>
+                <option>Research Collaboration</option>
+                <option>Prospective Graduate Student</option>
+                <option>Media / Interview Request</option>
+                <option>Speaking Invitation</option>
+                <option>General Inquiry</option>
+              </select>
+            </div>
+            <div class="form-group"><textarea name="message" placeholder="Your message..." required></textarea></div>
+            <input type="hidden" name="_next" value="https://[your-site-url]/?success=true">
+            <button type="submit" class="btn-submit">Send Message →</button>
+            <p id="form-success" style="display:none;margin-top:12px;font-size:.85rem;color:var(--accent);">✅ Message received — I'll respond within 2–3 business days.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div><!-- end page-contact -->
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-name">Md Mahmudul Haque</div>
+        <div class="footer-brand-sub">PhD Candidate · Adult & Community Education · NDSU</div>
+        <p class="footer-brand-desc">Advancing scholarship in learner autonomy, metacognition, and EFL pedagogy across international educational contexts.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navigate</h5>
+        <a href="javascript:void(0)" onclick="navigateTo('home')">Home</a>
+        <a href="javascript:void(0)" onclick="navigateTo('research')">Research</a>
+        <a href="javascript:void(0)" onclick="navigateTo('cv')">CV</a>
+        <a href="javascript:void(0)" onclick="navigateTo('teaching')">Teaching</a>
+      </div>
+      <div class="footer-col">
+        <h5>More</h5>
+        <a href="javascript:void(0)" onclick="navigateTo('media')">Media</a>
+        <a href="javascript:void(0)" onclick="navigateTo('contact')">Contact</a>
+        <a href="https://scholar.google.com/citations?user=cN5F0GEAAAAJ&hl=en" target="_blank">Google Scholar</a>
+      </div>
+      <div class="footer-col">
+        <h5>Institution</h5>
+        <a href="https://www.ndsu.edu/education/" target="_blank">School of Education</a>
+        <a href="https://www.ndsu.edu" target="_blank">North Dakota State University</a>
+        <a href="https://www.ndsu.edu/english/" target="_blank">Department of English</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Md Mahmudul Haque. All rights reserved.</p>
+      <p>North Dakota State University · School of Education</p>
+    </div>
+  </footer>
+
+  <script>
+    // ——— Custom cursor ———
+    const cursor = document.getElementById('cursor');
+    const ring   = document.getElementById('cursorRing');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
+    (function animRing(){ rx+=(mx-rx)*.12; ry+=(my-ry)*.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animRing); })();
+    document.querySelectorAll('a,button,.research-card-wrapper,.research-card-full,.course-card,.media-item,.memory-flip-wrapper,.edu-card,.cv-sidebar-card,.story-flip-wrapper').forEach(el=>{
+      el.addEventListener('mouseenter',()=>{ cursor.classList.add('hover'); ring.classList.add('hover'); });
+      el.addEventListener('mouseleave',()=>{ cursor.classList.remove('hover'); ring.classList.remove('hover'); });
+    });
+
+    // ——— Page Navigation ———
+    let currentPage='home', isTransitioning=false;
+    function navigateTo(pageName){
+      if(pageName===currentPage||isTransitioning)return;
+      isTransitioning=true;
+      const out=document.getElementById('page-'+currentPage);
+      const inc=document.getElementById('page-'+pageName);
+      if(!inc){isTransitioning=false;return;}
+      out.classList.add('page-exit');
+      setTimeout(()=>{
+        out.classList.remove('active','page-exit');
+        inc.classList.add('active');
+        void inc.offsetWidth;
+        inc.classList.add('page-enter');
+        setTimeout(()=>{ inc.classList.remove('page-enter'); isTransitioning=false; },420);
+        currentPage=pageName;
+        document.querySelectorAll('.nav-links a[data-page]').forEach(a=>a.classList.toggle('active-link',a.dataset.page===pageName));
+        window.scrollTo({top:0,behavior:'smooth'});
+        document.getElementById('navLinks').classList.remove('open');
+        setTimeout(()=>{ inc.querySelectorAll('.reveal').forEach(el=>{ el.classList.remove('visible'); observer.observe(el); }); },60);
+      },230);
+    }
+
+    const nav=document.getElementById('nav');
+    window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60));
+    function toggleMenu(){ document.getElementById('navLinks').classList.toggle('open'); }
+
+    // ——— Scroll reveal ———
+    const observer=new IntersectionObserver((entries)=>{
+      entries.forEach((entry,i)=>{ if(entry.isIntersecting){ setTimeout(()=>entry.target.classList.add('visible'),i*85); observer.unobserve(entry.target); } });
+    },{threshold:.08});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    // ——— Hero stat counters ———
+    const statConfig={
+      statCitations:{ target:118, suffix:'' },
+      statPapers:   { target:7,   suffix:'' },
+      statYears:    { target:17,  suffix:'+' },
+    };
+    function runCounters(){
+      Object.entries(statConfig).forEach(([id,cfg])=>{
+        const el=document.getElementById(id);
+        if(!el)return;
+        let cur=0; const inc=cfg.target/50;
+        const t=setInterval(()=>{ cur+=inc; if(cur>=cfg.target){cur=cfg.target;clearInterval(t);} el.textContent=Math.floor(cur)+cfg.suffix; },25);
+      });
+    }
+    const heroStats=document.querySelector('.hero-stats');
+    if(heroStats){ new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting)runCounters(); }); },{threshold:.5}).observe(heroStats); }
+
+    // ——— Form success ———
+    if(window.location.search.includes('success=true')){
+      const s=document.getElementById('form-success');
+      if(s)s.style.display='block';
+    }
+  </script>
+</body>
+</html>
