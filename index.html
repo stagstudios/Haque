@@ -24,13 +24,7 @@
     html { scroll-behavior: smooth; font-size: 16px; }
     body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 
-    /* ——— Custom Cursor ——— */
-    *, *::before, *::after { cursor: none !important; }
-    .cursor { position: fixed; width: 10px; height: 10px; background: var(--accent); border-radius: 50%; pointer-events: none; z-index: 99999; transform: translate(-50%,-50%); transition: width .2s, height .2s; mix-blend-mode: multiply; }
-    .cursor-ring { position: fixed; width: 36px; height: 36px; border: 1.5px solid var(--accent); border-radius: 50%; pointer-events: none; z-index: 99998; transform: translate(-50%,-50%); opacity: .45; transition: width .2s, height .2s, opacity .2s; }
-    .cursor.hover { width: 18px; height: 18px; }
-    .cursor-ring.hover { width: 56px; height: 56px; opacity: .18; }
-
+   
     /* ——— Page Router ——— */
     .page { display: none; }
     .page.active { display: block; }
@@ -318,9 +312,7 @@
 </head>
 <body>
 
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-
+  
   <!-- Navigation -->
   <nav class="nav" id="nav">
     <a href="javascript:void(0)" class="nav-logo" onclick="navigateTo('home')">
@@ -1285,17 +1277,7 @@
   </footer>
 
   <script>
-    // ——— Custom cursor ———
-    const cursor = document.getElementById('cursor');
-    const ring   = document.getElementById('cursorRing');
-    let mx=0,my=0,rx=0,ry=0;
-    document.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
-    (function animRing(){ rx+=(mx-rx)*.12; ry+=(my-ry)*.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animRing); })();
-    document.querySelectorAll('a,button,.research-card-wrapper,.research-card-full,.course-card,.media-item,.memory-flip-wrapper,.edu-card,.cv-sidebar-card,.story-flip-wrapper').forEach(el=>{
-      el.addEventListener('mouseenter',()=>{ cursor.classList.add('hover'); ring.classList.add('hover'); });
-      el.addEventListener('mouseleave',()=>{ cursor.classList.remove('hover'); ring.classList.remove('hover'); });
-    });
-
+   
     // ——— Page Navigation ———
     let currentPage='home', isTransitioning=false;
     function navigateTo(pageName){
